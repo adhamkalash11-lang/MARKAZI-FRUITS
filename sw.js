@@ -1,4 +1,4 @@
-const C="istilam-v2",F=["./","index.html","jspdf.umd.min.js","manifest.json","icon.png"];
+const C="istilam-v3",F=["./","index.html","jspdf.umd.min.js","manifest.json","icon.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:"reload"})))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("istilam-")&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;
